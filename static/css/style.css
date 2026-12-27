@@ -1,0 +1,9 @@
+:root{--saffron:#d99a24;--ink:#25231f;--cream:#fbf7ef}
+body{color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.brand{letter-spacing:-.4px}.hero{background:linear-gradient(105deg,rgba(255,248,232,.97),rgba(255,248,232,.84)),url("https://images.unsplash.com/photo-1604608672516-4fa0d4f7d7b5?auto=format&fit=crop&w=1800&q=80") center/cover}
+.hero h1{max-width:760px;letter-spacing:-1.8px}.hero .lead{color:#655b4b}.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:2px;color:#a36b12}
+.btn-warning{background:#e8ad3c;border-color:#e8ad3c}.btn-warning:hover{background:#d99a24;border-color:#d99a24}
+.search-box{max-width:280px}.filter-btn{border:1px solid #ded8ce;background:white;border-radius:999px;padding:.48rem .9rem;font-size:.9rem}.filter-btn.active{background:#28251f;color:white;border-color:#28251f}
+.product-card{height:100%;border:1px solid #eee8df;border-radius:16px;overflow:hidden;transition:transform .18s,box-shadow .18s}.product-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #33230e12}
+.product-img{height:205px;width:100%;object-fit:cover;background:#f4efe7}.product-card .card-body{padding:1rem}.price{font-weight:800;font-size:1.12rem}.ai-banner{background:#f5ead6}.ai-answer{background:#f7f4ee;border-radius:12px;padding:1rem;min-height:75px;white-space:pre-wrap}.dashboard-bg{background:#faf8f4}
+@media(max-width:576px){.hero h1{font-size:2.35rem}.product-img{height:175px}.navbar-brand{font-size:1rem}.search-box{max-width:none;width:100%}}

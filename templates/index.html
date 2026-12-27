@@ -1,0 +1,696 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{{ shop_name }} | Pooja Essentials</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <link
+    href="{{ url_for('static', filename='css/style.css') }}"
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand fw-bold brand" href="/">
+      🪔 {{ shop_name }}
+    </a>
+
+    <div class="d-flex align-items-center gap-2 ms-auto">
+
+      <select
+        id="languageSelect"
+        class="form-select form-select-sm"
+        aria-label="Select language"
+      >
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+
+      <button
+        class="btn btn-outline-dark position-relative"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#cartPanel"
+      >
+        <span data-i18n="cart">Cart</span>
+        <span id="cartCount" class="badge text-bg-warning">0</span>
+      </button>
+
+      <a href="/shopkeeper" class="btn btn-dark btn-sm" data-i18n="shopkeeper">
+        Shopkeeper
+      </a>
+
+    </div>
+  </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<header class="hero py-5">
+  <div class="container py-3">
+
+    <p class="eyebrow" data-i18n="eyebrow">
+      DEVOTION • TRADITION • QUALITY
+    </p>
+
+    <h1 class="display-5 fw-bold" data-i18n="heroTitle">
+      Everything for your pooja, in one place.
+    </h1>
+
+    <p class="lead col-lg-7" data-i18n="heroText">
+      Explore thoughtfully selected pooja essentials for everyday worship
+      and special occasions.
+    </p>
+
+    <a href="#products" class="btn btn-warning btn-lg mt-2" data-i18n="shopNow">
+      Shop now
+    </a>
+
+  </div>
+</header>
+
+
+<!-- PRODUCTS SECTION -->
+<main class="container py-5" id="products">
+
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+
+    <div>
+      <p class="eyebrow mb-1" data-i18n="ourCollection">
+        OUR COLLECTION
+      </p>
+
+      <h2 class="fw-bold mb-0" data-i18n="shopByCategory">
+        Shop pooja essentials
+      </h2>
+    </div>
+
+    <input
+      id="searchInput"
+      class="form-control search-box"
+      placeholder="Search products..."
+      data-i18n-placeholder="search"
+    >
+
+  </div>
+
+  <div id="categoryFilters" class="d-flex flex-wrap gap-2 mb-4"></div>
+
+  <div id="productGrid" class="row g-4">
+    <div class="col-12 text-center py-5 text-secondary">
+      Loading products…
+    </div>
+  </div>
+
+</main>
+
+
+<!-- AI ASSISTANT BANNER -->
+<section class="container pb-5">
+
+  <div class="ai-banner p-4 p-lg-5 rounded-4">
+
+    <div class="row align-items-center g-3">
+
+      <div class="col-lg-8">
+
+        <p class="eyebrow mb-1">
+          ASK • LEARN • DISCOVER
+        </p>
+
+        <h2 class="fw-bold" data-i18n="aiTitle">
+          Curious about a product?
+        </h2>
+
+        <p class="mb-0" data-i18n="aiText">
+          Our AI assistant can explain product features, care tips
+          and traditional uses.
+        </p>
+
+      </div>
+
+      <div class="col-lg-4 text-lg-end">
+
+        <a href="#products" class="btn btn-dark" data-i18n="exploreProducts">
+          Explore products
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="border-top py-4">
+
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+
+    <span class="fw-semibold">
+      🪔 {{ shop_name }}
+    </span>
+
+    <span class="text-secondary small">
+      A local pooja store, now online.
+    </span>
+
+  </div>
+
+</footer>
+
+
+<!-- SHOPPING CART -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel">
+
+  <div class="offcanvas-header">
+
+    <h5 data-i18n="yourCart">Your cart</h5>
+
+    <button
+      class="btn-close"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+
+  </div>
+
+  <div class="offcanvas-body">
+
+    <div id="cartItems"></div>
+
+    <hr>
+
+    <div class="d-flex justify-content-between fw-bold">
+
+      <span data-i18n="subtotal">Subtotal</span>
+
+      <span id="cartTotal">₹0</span>
+
+    </div>
+
+    <button
+      id="checkoutBtn"
+      class="btn btn-warning w-100 mt-3"
+      data-i18n="checkout"
+    >
+      Proceed to checkout
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- PRODUCT DETAILS MODAL -->
+<div class="modal fade" id="productModal" tabindex="-1">
+
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-body p-4" id="productModalBody"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- CHECKOUT MODAL -->
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5 data-i18n="checkout">Checkout</h5>
+
+        <button
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <form id="checkoutForm">
+
+          <!-- CUSTOMER NAME -->
+          <label class="form-label" data-i18n="fullName">
+            Full name
+          </label>
+
+          <input
+            class="form-control mb-3"
+            name="customer_name"
+            id="customerName"
+            autocomplete="name"
+            required
+          >
+
+
+          <!-- PHONE -->
+          <label class="form-label" data-i18n="phone">
+            Phone number
+          </label>
+
+          <input
+            class="form-control mb-3"
+            name="phone"
+            id="customerPhone"
+            type="tel"
+            pattern="[0-9+ -]{8,15}"
+            autocomplete="tel"
+            required
+          >
+
+
+          <!-- FULFILMENT -->
+          <label class="form-label" data-i18n="fulfilment">
+            How would you like to receive your order?
+          </label>
+
+          <select
+            class="form-select mb-3"
+            name="fulfilment"
+            id="fulfilment"
+            required
+          >
+
+            <option value="delivery" data-i18n="homeDelivery">
+              Home delivery
+            </option>
+
+            <option value="pickup" data-i18n="selfPickup">
+              Self-pickup
+            </option>
+
+          </select>
+
+
+          <!-- DELIVERY ADDRESS -->
+          <div id="addressField">
+
+            <h6 class="fw-bold mb-3">
+              Delivery address
+            </h6>
+
+            <div class="mb-3">
+              <label class="form-label" for="houseAddress">
+                House / Flat / Building
+              </label>
+
+              <input
+                type="text"
+                class="form-control address-input"
+                id="houseAddress"
+                autocomplete="address-line1"
+                placeholder="House number, flat or building"
+                required
+              >
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="streetAddress">
+                Street / Area
+              </label>
+
+              <input
+                type="text"
+                class="form-control address-input"
+                id="streetAddress"
+                autocomplete="address-line2"
+                placeholder="Street or area"
+                required
+              >
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="landmarkAddress">
+                Landmark (optional)
+              </label>
+
+              <input
+                type="text"
+                class="form-control address-input"
+                id="landmarkAddress"
+                placeholder="Nearby landmark"
+              >
+            </div>
+
+            <div class="row">
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="cityAddress">
+                  City / Town
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control address-input"
+                  id="cityAddress"
+                  autocomplete="address-level2"
+                  placeholder="City or town"
+                  required
+                >
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="districtAddress">
+                  District
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control address-input"
+                  id="districtAddress"
+                  placeholder="District"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="row">
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="stateAddress">
+                  State
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control address-input"
+                  id="stateAddress"
+                  autocomplete="address-level1"
+                  placeholder="State"
+                  required
+                >
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label" for="pincodeAddress">
+                  PIN code
+                </label>
+
+                <input
+                  type="text"
+                  class="form-control address-input"
+                  id="pincodeAddress"
+                  inputmode="numeric"
+                  autocomplete="postal-code"
+                  pattern="[0-9]{6}"
+                  maxlength="6"
+                  minlength="6"
+                  placeholder="6-digit PIN code"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <!-- EXISTING BACKEND FIELD -->
+            <textarea
+              name="delivery_address"
+              id="deliveryAddress"
+              hidden
+            ></textarea>
+
+          </div>
+
+
+          <!-- PAYMENT METHOD -->
+          <div class="mb-3">
+
+            <label class="form-label fw-bold" data-i18n="paymentMethod">
+              Payment method
+            </label>
+
+            <!-- ONLINE PAYMENT -->
+            <div class="form-check border rounded p-3 mb-2">
+
+              <input
+                class="form-check-input"
+                type="radio"
+                name="payment_method"
+                id="paymentOnline"
+                value="online"
+                checked
+              >
+
+              <label class="form-check-label ms-2" for="paymentOnline">
+
+                <strong data-i18n="payOnline">
+                  UPI / Online Payment
+                </strong>
+
+                <div class="small text-secondary" data-i18n="razorpaySecure">
+                  Secure payment powered by Razorpay
+                </div>
+
+              </label>
+
+            </div>
+
+
+            <!-- CASH PAYMENT -->
+            <div
+              class="form-check border rounded p-3"
+              id="cashPaymentOption"
+            >
+
+              <input
+                class="form-check-input"
+                type="radio"
+                name="payment_method"
+                id="paymentCash"
+                value="cash"
+              >
+
+              <label class="form-check-label ms-2" for="paymentCash">
+
+                <strong data-i18n="payCash">
+                  Cash at Shop
+                </strong>
+
+                <div class="small text-secondary" data-i18n="cashPickupOnly">
+                  Available for self-pickup only
+                </div>
+
+              </label>
+
+            </div>
+
+
+            <!-- DELIVERY PAYMENT INFORMATION -->
+            <p
+              id="deliveryPaymentNote"
+              class="small text-secondary mt-2"
+              data-i18n="deliveryOnlineOnly"
+            >
+              Home delivery requires online payment.
+            </p>
+
+          </div>
+
+
+          <!-- SUBMIT BUTTON -->
+          <button
+            class="btn btn-warning w-100"
+            type="submit"
+            data-i18n="placeOrder"
+          >
+            Continue to payment
+          </button>
+
+        </form>
+
+        <div id="checkoutMessage" class="mt-3 small"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- AI ASSISTANT MODAL -->
+<div class="modal fade" id="aiModal" tabindex="-1">
+
+  <div class="modal-dialog modal-dialog-centered">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5>
+          ✨ <span data-i18n="askAi">Ask the Pooja Assistant</span>
+        </h5>
+
+        <button
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div id="aiAnswer" class="ai-answer mb-3">
+          Ask anything about this product.
+        </div>
+
+        <form id="aiForm" class="d-flex gap-2">
+
+          <input
+            id="aiQuestion"
+            class="form-control"
+            placeholder="Ask a question..."
+            required
+          >
+
+          <button class="btn btn-dark" type="submit">
+            Ask
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ADDRESS AND PAYMENT BEHAVIOUR -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const fulfilment = document.getElementById("fulfilment");
+  const addressField = document.getElementById("addressField");
+  const addressInputs = document.querySelectorAll(".address-input");
+  const deliveryAddress = document.getElementById("deliveryAddress");
+  const checkoutForm = document.getElementById("checkoutForm");
+
+  const paymentCash = document.getElementById("paymentCash");
+  const paymentOnline = document.getElementById("paymentOnline");
+  const cashPaymentOption = document.getElementById("cashPaymentOption");
+
+  function updateAddressVisibility() {
+
+    const isDelivery = fulfilment.value === "delivery";
+
+    addressField.hidden = !isDelivery;
+
+    addressInputs.forEach(input => {
+      input.required = isDelivery;
+      input.disabled = !isDelivery;
+    });
+
+    if (!isDelivery) {
+      deliveryAddress.value = "";
+    }
+  }
+
+
+  function updatePaymentVisibility() {
+
+    const isDelivery = fulfilment.value === "delivery";
+
+    if (isDelivery) {
+
+      // Home delivery: online payment only.
+      paymentCash.checked = false;
+      paymentCash.disabled = true;
+
+      paymentOnline.checked = true;
+      paymentOnline.disabled = false;
+
+      cashPaymentOption.hidden = true;
+
+    } else {
+
+      // Self-pickup: both payment options available.
+      paymentCash.disabled = false;
+      paymentOnline.disabled = false;
+
+      cashPaymentOption.hidden = false;
+
+      if (!paymentCash.checked && !paymentOnline.checked) {
+        paymentOnline.checked = true;
+      }
+    }
+  }
+
+
+  fulfilment.addEventListener("change", function () {
+    updateAddressVisibility();
+    updatePaymentVisibility();
+  });
+
+
+  checkoutForm.addEventListener("submit", function () {
+
+    if (fulfilment.value !== "delivery") {
+      deliveryAddress.value = "";
+      return;
+    }
+
+    const parts = [
+      document.getElementById("houseAddress").value.trim(),
+      document.getElementById("streetAddress").value.trim(),
+      document.getElementById("landmarkAddress").value.trim(),
+      document.getElementById("cityAddress").value.trim(),
+      document.getElementById("districtAddress").value.trim(),
+      document.getElementById("stateAddress").value.trim(),
+      "PIN: " + document.getElementById("pincodeAddress").value.trim()
+    ].filter(Boolean);
+
+    deliveryAddress.value = parts.join(", ");
+
+  });
+
+
+  updateAddressVisibility();
+  updatePaymentVisibility();
+
+});
+</script>
+
+
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- RAZORPAY CHECKOUT JAVASCRIPT -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<!-- WEBSITE JAVASCRIPT -->
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
